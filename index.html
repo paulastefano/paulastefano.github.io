@@ -39,12 +39,13 @@ body.snap *,body.snap *::before,body.snap *::after{transition:none!important}
 .intro p{margin:0;font-size:13px;color:var(--ink2)}
 .intro h1{margin:14px -.26em 0 0;font:400 clamp(24px,7vw,36px)/1.1 var(--serif);color:var(--char);letter-spacing:.26em;text-transform:uppercase;white-space:nowrap}
 .open .intro{opacity:0;transform:translateY(-12px);pointer-events:none;transition:opacity .5s,transform .6s}
-.env{position:relative;width:var(--w);aspect-ratio:800/531;cursor:pointer;border:0;padding:0;background:none;display:block;perspective:1600px;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.env{position:relative;width:var(--w);aspect-ratio:800/531;cursor:pointer;border:0;padding:0;background:none;display:block;perspective:1600px;opacity:0;transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .6s ease}
+.ready .env{opacity:1}
 .env>*{position:absolute;left:0;top:0;width:100%}
 .env .shadow{left:-4%;width:108%;top:auto;bottom:-10%;height:26%;background:radial-gradient(closest-side,rgba(70,58,44,.16),transparent);filter:blur(10px)}
 .edge{left:.25%!important;width:99.5%!important;top:.38%!important;height:99.24%;box-shadow:0 1px 1.5px rgba(60,48,36,.10),0 6px 14px rgba(60,48,36,.10),0 18px 40px rgba(60,48,36,.12),0 34px 70px rgba(60,48,36,.06)}
 .obody,.ofront,.cbody{height:100%;display:block}
-.cbody{z-index:4;transition:opacity .45s .8s}
+.cbody{z-index:4;transition:opacity .5s .8s}
 .open .cbody{opacity:0;transition:opacity .25s .3s}
 .ofront{z-index:3;pointer-events:none}
 .inner{height:100%;z-index:2;clip-path:inset(1.2% 1% 1.2% 1%);transition:clip-path 0s .72s}
@@ -68,10 +69,10 @@ body.snap *,body.snap *::before,body.snap *::after{transition:none!important}
 .strip img{display:block;width:100%;aspect-ratio:1.1;object-fit:cover}
 .open .strip{transform:translate(calc(var(--w)*.05),calc(var(--w)*-.74)) rotate(4deg);transition:transform 1.2s cubic-bezier(.2,.75,.2,1) 1.2s}
 .front{z-index:3;pointer-events:none}
-.seal{position:absolute;left:50%;top:69.5%;width:21%;height:auto;z-index:7;transform:translate(-50%,-50%);filter:drop-shadow(0 2px 3px rgba(35,33,18,.25));transition:opacity .35s 1.3s,transform .45s 1.3s}
+.seal{position:absolute;left:50%;top:69.5%;width:21%;height:auto;z-index:7;transform:translate(-50%,-50%);filter:drop-shadow(0 2px 3px rgba(35,33,18,.25));transition:opacity .35s 1.5s,transform .45s 1.5s}
 .open .seal{opacity:0;transform:translate(-50%,-70%) scale(.85);transition:opacity .35s,transform .45s}
 .open .env{transform:translateY(calc(var(--w)*.1))}
-.cta{margin-top:calc(var(--w)*.13);background:none;border:0;border-bottom:1px solid var(--line);padding:12px 4px 8px;min-height:44px;cursor:pointer;font-size:12px;color:var(--ink2);transition:opacity .4s 1.4s}
+.cta{margin-top:calc(var(--w)*.13);background:none;border:0;border-bottom:1px solid var(--line);padding:12px 4px 8px;min-height:44px;cursor:pointer;font-size:12px;color:var(--ink2);transition:opacity .4s 1.6s}
 .cta:hover{color:var(--char);border-color:var(--ink2)}
 .more{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--ink2);text-decoration:none;opacity:0;transition:opacity .3s;padding:12px;white-space:nowrap}
 .open .cta{opacity:0;pointer-events:none;transition:opacity .4s}
@@ -102,8 +103,8 @@ body.snap *,body.snap *::before,body.snap *::after{transition:none!important}
         <div class="strip"><img src="s1.jpg" alt=""><img src="s2.jpg" alt=""><img src="s3.jpg" alt=""></div>
       </div>
       <img class="ofront" src="o-front-v5.webp" alt="">
-      <img class="cbody" src="c-body-v5.webp" alt="">
-      <div class="flap"><img class="fout" src="c-flap-v5.webp" alt=""><img class="fin" src="o-flapin-v3.webp" alt=""></div>
+      <img class="cbody" src="c-front-v6.webp" alt="">
+      <div class="flap"><img class="fout" src="c-flap-v6.webp" alt=""><img class="fin" src="o-flapin-v3.webp" alt=""></div>
       <img class="seal" src="seal-olive.png" alt="">
     </button>
   </div>
@@ -206,6 +207,12 @@ body.snap *,body.snap *::before,body.snap *::after{transition:none!important}
   const syncVid = () => { if (rm.matches) vid.pause(); else vid.play().catch(() => {}); };
   syncVid(); rm.addEventListener('change', syncVid);
 
+  {
+    const imgs = [...document.querySelectorAll('#env img')];
+    const show = () => document.body.classList.add('ready');
+    Promise.all(imgs.map(i => i.decode ? i.decode().catch(() => {}) : Promise.resolve())).then(show);
+    setTimeout(show, 4000);
+  }
   const cb = document.getElementById('calbtn'), co = document.getElementById('calopts');
   cb.addEventListener('click', () => { const on = co.classList.toggle('on'); cb.setAttribute('aria-expanded', on); });
 
