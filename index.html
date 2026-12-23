@@ -118,7 +118,11 @@ body.snap *,body.snap *::before,body.snap *::after{transition:none!important}
 .count div+div{border-left:1px solid var(--line)}
 .count b{display:block;font:400 clamp(30px,8vw,44px)/1.1 var(--serif);font-variant-numeric:lining-nums tabular-nums;color:var(--char)}
 .count span{font-size:11px;color:var(--ink2);letter-spacing:.24em}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:14px 34px;background:var(--wax);color:#f6efe9;text-decoration:none;font-size:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:14px 34px;background:var(--wax);color:#f6efe9;text-decoration:none;font-size:12px;border:0;cursor:pointer}
+.calopts{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;max-height:0;overflow:hidden;opacity:0;transition:max-height .4s,opacity .3s,margin .3s;margin-top:0}
+.calopts.on{max-height:120px;opacity:1;margin-top:18px}
+.calopts a{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:11px;background:rgba(250,248,244,.6)}
+.calopts a:hover{border-color:var(--wax);color:var(--wax)}
 .btn:hover{background:var(--wax2)}
 </style>
 <section class="details" id="details">
@@ -129,7 +133,12 @@ body.snap *,body.snap *::before,body.snap *::after{transition:none!important}
     <div><b id="cm">–</b><span class="caps">Min</span></div>
     <div><b id="cs">–</b><span class="caps">Sec</span></div>
   </div>
-  <a class="btn caps" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Paula+%26+Stefano%27s+wedding&amp;dates=20271008%2F20271009&amp;location=Lerici%2C+Italy&amp;details=Save+the+date.+Formal+invitation+to+follow." target="_blank" rel="noopener">Add to calendar</a>
+  <button class="btn caps" id="calbtn" aria-expanded="false" aria-controls="calopts">Add to calendar</button>
+  <div class="calopts" id="calopts">
+    <a class="caps" href="save-the-date.ics" download="Paula-Stefano-save-the-date.ics">Apple</a>
+    <a class="caps" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Paula+%26+Stefano%27s+wedding&amp;dates=20271008%2F20271009&amp;location=Lerici%2C+Italy&amp;details=Save+the+date.+Formal+invitation+to+follow." target="_blank" rel="noopener">Google</a>
+    <a class="caps" href="https://outlook.live.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&amp;rru=addevent&amp;subject=Paula+%26+Stefano%27s+wedding&amp;startdt=2027-10-08&amp;enddt=2027-10-09&amp;allday=true&amp;location=Lerici%2C+Italy&amp;body=Save+the+date.+Formal+invitation+to+follow." target="_blank" rel="noopener">Outlook</a>
+  </div>
 </section>
 
 <style>
@@ -196,6 +205,9 @@ body.snap *,body.snap *::before,body.snap *::after{transition:none!important}
   const rm = matchMedia('(prefers-reduced-motion: reduce)');
   const syncVid = () => { if (rm.matches) vid.pause(); else vid.play().catch(() => {}); };
   syncVid(); rm.addEventListener('change', syncVid);
+
+  const cb = document.getElementById('calbtn'), co = document.getElementById('calopts');
+  cb.addEventListener('click', () => { const on = co.classList.toggle('on'); cb.setAttribute('aria-expanded', on); });
 
   const target = Date.UTC(2027, 9, 7, 22, 0, 0);
   const el = id => document.getElementById(id);
