@@ -35,7 +35,7 @@ body.snap *,body.snap *::before,body.snap *::after{transition:none!important}
 <style>
 .hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 16px 40px;position:relative}
 .stage{position:relative;width:var(--w);padding-top:calc(var(--w)*.66)}
-.intro{position:absolute;inset:0 0 auto;height:calc(var(--w)*.62);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:opacity .5s 1.3s,transform .6s 1.3s}
+.intro{position:absolute;inset:0 0 auto;height:calc(var(--w)*.62);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:calc(var(--w)*.1);text-align:center;transition:opacity .5s 1.3s,transform .6s 1.3s}
 .intro p{margin:0;font-size:13px;color:var(--ink2)}
 .intro h1{margin:14px -.26em 0 0;font:400 clamp(24px,7vw,36px)/1.1 var(--serif);color:var(--char);letter-spacing:.26em;text-transform:uppercase;white-space:nowrap}
 .open .intro{opacity:0;transform:translateY(-12px);pointer-events:none;transition:opacity .5s,transform .6s}
