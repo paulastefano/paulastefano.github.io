@@ -26,6 +26,7 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 .caps{font-family:var(--sans);font-weight:300;text-transform:uppercase;letter-spacing:.28em}
 button{font:inherit;color:inherit}
 :focus-visible{outline:1.5px solid var(--char);outline-offset:4px}
+body.snap *,body.snap *::before,body.snap *::after{transition:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -174,7 +175,22 @@ button{font:inherit;color:inherit}
   const open = () => { if (body.classList.contains('open')) return; body.classList.add('open'); env.setAttribute('aria-label', 'Envelope opened'); setMusic(true); };
   env.addEventListener('click', open);
   cta.addEventListener('click', open);
-  document.getElementById('back').addEventListener('click', () => body.classList.remove('open'));
+  let snapT = 0, closeT = 0;
+  document.getElementById('back').addEventListener('click', e => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    clearTimeout(snapT); clearTimeout(closeT);
+    closeT = setTimeout(() => {
+      body.classList.remove('open');
+      env.setAttribute('aria-label', 'Open the envelope');
+      // when the closing is over, settle everything in its closed state (some phone browsers skip transitions)
+      snapT = setTimeout(() => {
+        body.classList.add('snap'); void body.offsetWidth;
+        requestAnimationFrame(() => requestAnimationFrame(() => body.classList.remove('snap')));
+      }, 2100);
+    }, 650);
+  });
+  env.addEventListener('click', () => { clearTimeout(snapT); clearTimeout(closeT); });
 
   const vid = document.getElementById('loop');
   const rm = matchMedia('(prefers-reduced-motion: reduce)');
