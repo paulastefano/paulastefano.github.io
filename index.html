@@ -13,6 +13,9 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="seal-olive.png">
+<link rel="preload" as="image" href="c-front-v6.webp" fetchpriority="high">
+<link rel="preload" as="image" href="c-flap-v6.webp" fetchpriority="high">
+<link rel="preload" as="image" href="seal-olive.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Herr+Von+Muellerhoff&family=Jost:wght@300;400&display=swap" rel="stylesheet">
@@ -105,7 +108,7 @@ body.snap *,body.snap *::before,body.snap *::after{transition:none!important}
       <img class="ofront" src="o-front-v5.webp" alt="">
       <img class="cbody" src="c-front-v6.webp" alt="">
       <div class="flap"><img class="fout" src="c-flap-v6.webp" alt=""><img class="fin" src="o-flapin-v3.webp" alt=""></div>
-      <img class="seal" src="seal-olive.png" alt="">
+      <img class="seal" src="seal-olive.webp" alt="">
     </button>
   </div>
   <button class="cta caps" id="cta">Tap to open</button>
@@ -147,7 +150,7 @@ body.snap *,body.snap *::before,body.snap *::after{transition:none!important}
 .photo video{display:block;width:100%;max-width:calc(100svh*9/16);aspect-ratio:9/16;object-fit:cover;margin:0 auto;background:#2a2826}
 </style>
 <section class="photo" aria-label="Video of Paula and Stefano">
-  <video id="loop" src="loop-v4.mp4" poster="loop-poster-v4.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <video id="loop" src="loop-v4.mp4" poster="loop-poster-v4.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
 </section>
 
 <style>
@@ -208,10 +211,11 @@ body.snap *,body.snap *::before,body.snap *::after{transition:none!important}
   syncVid(); rm.addEventListener('change', syncVid);
 
   {
-    const imgs = [...document.querySelectorAll('#env img')];
+    const imgs = ['.cbody', '.fout', '.seal'].map(s => document.querySelector('#env ' + s));
     const show = () => document.body.classList.add('ready');
-    Promise.all(imgs.map(i => i.decode ? i.decode().catch(() => {}) : Promise.resolve())).then(show);
-    setTimeout(show, 4000);
+    const ok = i => i.complete && i.naturalWidth ? Promise.resolve() : new Promise(r => { i.addEventListener('load', r, { once: true }); i.addEventListener('error', r, { once: true }); });
+    Promise.all(imgs.map(ok)).then(() => Promise.all(imgs.map(i => i.decode ? i.decode().catch(() => {}) : 0))).then(show);
+    setTimeout(show, 15000);
   }
   const cb = document.getElementById('calbtn'), co = document.getElementById('calopts');
   cb.addEventListener('click', () => { const on = co.classList.toggle('on'); cb.setAttribute('aria-expanded', on); });
